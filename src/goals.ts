@@ -2,7 +2,7 @@
 import { GRAMMAR_LESSONS, type GrammarBook } from "./grammar";
 import { VOCAB_CATEGORIES } from "./vocabulary";
 
-export type GoalModule = "grammar" | "vocab" | "hiragana";
+export type GoalModule = "grammar" | "vocab" | "hiragana" | "katakana";
 export type GoalDuration = 7 | 14 | 30;
 export type GoalPerDay = 1 | 2 | 3;
 
@@ -91,7 +91,7 @@ export function targetLabel(task: Pick<GoalTask, "module" | "target">): string {
     }
     return "Vocabulario";
   }
-  return "Hiragana";
+  return task.module === "katakana" ? "Katakana" : "Hiragana";
 }
 
 export function taskLabel(task: GoalTask): string {
@@ -125,7 +125,8 @@ export type StudyEvent =
   | { module: "grammar"; lessonId: string; book: GrammarBook }
   | { module: "grammarTrain" } // "Ordena el tren" — not tied to a lesson
   | { module: "vocab"; categories: string[] } // one entry per word in the session
-  | { module: "hiragana" };
+  | { module: "hiragana" }
+  | { module: "katakana" };
 
 /**
  * A vocab session counts for a category task when at least half of its words are from
@@ -149,7 +150,7 @@ export function taskMatchesEvent(task: GoalTask, event: StudyEvent): boolean {
     const inCategory = event.categories.filter((c) => c === task.target.category).length;
     return inCategory / event.categories.length >= VOCAB_CATEGORY_SHARE;
   }
-  return event.module === "hiragana";
+  return event.module === task.module;
 }
 
 export interface GoalTaskRef {

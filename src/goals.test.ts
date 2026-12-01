@@ -45,6 +45,7 @@ test("task labels name the target", () => {
   assert.equal(taskLabel(task({ target: { book: "Japonés Básico II" } })), "1 sesión · Gramática — Japonés Básico II");
   assert.equal(taskLabel(task({ module: "vocab", target: { category: "familia" } })), "1 sesión · Vocabulario — Familia");
   assert.equal(taskLabel(task({ module: "hiragana" })), "1 sesión · Hiragana");
+  assert.equal(taskLabel(task({ module: "katakana" })), "1 sesión · Katakana");
 });
 
 test("goalTitle joins tasks and caps length at 120", () => {
@@ -93,6 +94,9 @@ test("vocab category tasks need at least half the session's words in that catego
 test("hiragana tasks match hiragana sessions only", () => {
   assert.ok(taskMatchesEvent(task({ module: "hiragana" }), { module: "hiragana" }));
   assert.ok(!taskMatchesEvent(task({ module: "hiragana" }), { module: "grammarTrain" }));
+  assert.ok(taskMatchesEvent(task({ module: "katakana" }), { module: "katakana" }));
+  assert.ok(!taskMatchesEvent(task({ module: "katakana" }), { module: "hiragana" }));
+  assert.ok(!taskMatchesEvent(task({ module: "hiragana" }), { module: "katakana" }));
 });
 
 test("matchingTasks spans goals and skips goals outside their window", () => {

@@ -20,6 +20,7 @@ const MODULE_LABELS: Record<GoalModule, string> = {
   grammar: "Gramática",
   vocab: "Vocabulario",
   hiragana: "Hiragana",
+  katakana: "Katakana",
 };
 
 interface Props {
@@ -169,7 +170,7 @@ function TaskEditor({ index, task, canRemove, onChange, onRemove }: TaskEditorPr
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-1.5">
+      <div className="grid grid-cols-2 gap-1.5">
         {(Object.keys(MODULE_LABELS) as GoalModule[]).map((m) => (
           <button
             key={m}
@@ -182,7 +183,7 @@ function TaskEditor({ index, task, canRemove, onChange, onRemove }: TaskEditorPr
         ))}
       </div>
 
-      {task.module !== "hiragana" && (
+      {task.module !== "hiragana" && task.module !== "katakana" && (
         <select
           value={targetToValue(task.target)}
           onChange={(e) => onChange({ target: valueToTarget(e.target.value) })}
