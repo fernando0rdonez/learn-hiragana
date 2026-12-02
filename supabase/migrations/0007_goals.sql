@@ -11,7 +11,7 @@ create table if not exists public.goals (
   id            uuid primary key default gen_random_uuid(),
   created_by    uuid not null references auth.users (id) on delete cascade,
   title         text not null check (char_length(title) between 1 and 120),
-  -- GoalTask[]: { id, module: "grammar" | "vocab" | "hiragana", target: { lessonId?, book?, category? }, perDay: 1..3 }
+  -- GoalTask[]: { id, module: "grammar" | "vocab" | "hiragana" | "katakana", target: { lessonId?, book?, category? }, perDay: 1..3 }
   -- Shape validated client-side (src/goals.ts); the DB only enforces it's a 1–3 element array.
   tasks         jsonb not null
                   check (jsonb_typeof(tasks) = 'array' and jsonb_array_length(tasks) between 1 and 3),

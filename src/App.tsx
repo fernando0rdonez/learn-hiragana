@@ -171,9 +171,11 @@ export default function HiraganaTrainer() {
     reviewMisses,
   } = useSession({
     progress, setProgress, streak, dailyProgress, persist, setView, sessionMode,
-    // Katakana shares this hook; only hiragana sessions count for hiragana goal tasks.
+    // Katakana shares this hook; a session counts for the script it practiced (mixed pools count for neither).
     onPracticeSessionComplete: (pool) => {
-      if (pool.length > 0 && !pool.some((c) => isKatakanaRow(c.row))) void recordStudyEvent({ module: "hiragana" });
+      if (pool.length === 0) return;
+      if (pool.every((c) => isKatakanaRow(c.row))) void recordStudyEvent({ module: "katakana" });
+      else if (!pool.some((c) => isKatakanaRow(c.row))) void recordStudyEvent({ module: "hiragana" });
     },
   });
 
