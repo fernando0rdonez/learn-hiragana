@@ -254,6 +254,8 @@ export default function HiraganaTrainer() {
     } else if (task.module === "vocab") {
       if (task.target.category) setSelectedVocabCategories(new Set([task.target.category]));
       setView("vocabCategory");
+    } else if (task.module === "katakana") {
+      setView("katakanaSetup");
     } else {
       setView("hiraganaSetup");
     }
