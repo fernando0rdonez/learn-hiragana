@@ -165,7 +165,7 @@ export default function SyllableBuildDrill({ ex, level, speakTiles, onResult, on
         key={i}
         onClick={() => tapSlot(i)}
         aria-label={text ? `Quitar ${text}` : "Casilla vacía"}
-        className="min-w-[2.25rem] h-10 px-1 rounded-lg border-2 text-lg font-medium flex items-center justify-center transition-colors"
+        className="min-w-[2.25rem] h-10 px-1 shrink-0 whitespace-nowrap rounded-lg border-2 text-lg font-medium flex items-center justify-center transition-colors"
         style={{ ...slotStyle(i), fontFamily: JP_FONT }}
       >
         {text}
@@ -215,7 +215,7 @@ export default function SyllableBuildDrill({ ex, level, speakTiles, onResult, on
       <div className={`w-full flex flex-wrap justify-center ${boundaries ? "gap-x-3 gap-y-2" : "gap-1"} ${anim}`}>
         {boundaries
           ? groups.map((g, w) => (
-              <div key={w} className="flex gap-1 rounded-xl p-1" style={{ backgroundColor: "#F7F6FB" }}>
+              <div key={w} className="flex flex-wrap justify-center gap-1 rounded-xl p-1 max-w-full" style={{ backgroundColor: "#F7F6FB" }}>
                 {g.map(renderSlot)}
               </div>
             ))
@@ -246,7 +246,7 @@ export default function SyllableBuildDrill({ ex, level, speakTiles, onResult, on
                   key={t.id}
                   disabled={isUsed || status !== "playing"}
                   onClick={() => tapTile(t.id)}
-                  className={`min-w-[2.75rem] h-11 px-2 rounded-xl border-2 text-lg font-medium transition-all select-none
+                  className={`min-w-[2.75rem] h-11 px-2 whitespace-nowrap rounded-xl border-2 text-lg font-medium transition-all select-none
                     ${isUsed
                       ? "opacity-25 cursor-not-allowed border-stone-200 bg-stone-50 text-stone-400"
                       : "border-[#DBDFF5] bg-white text-stone-800 hover:border-[#4C5FBF] hover:bg-[#EDEFFB] active:scale-95"}`}
